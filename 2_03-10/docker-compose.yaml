@@ -3,8 +3,13 @@ services:
     image: nkampman/example-backend
     ports:
       - "8080:8080"
+    environment:
+      - REDIS_HOST=redis
 
   frontend:
     image: nkampman/example-frontend
     ports:
       - "5001:5001"
+
+  redis:
+    image: redis
