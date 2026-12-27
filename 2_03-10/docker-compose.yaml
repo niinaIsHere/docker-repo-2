@@ -5,6 +5,10 @@ services:
       - "8080:8080"
     environment:
       - REDIS_HOST=redis
+      - POSTGRES_HOST=db
+      - POSTGRES_PASSWORD=example
+      - POSTGRES_USER=user
+      - POSTGRES_DATABASE=messages
 
   frontend:
     image: nkampman/example-frontend
@@ -13,3 +17,11 @@ services:
 
   redis:
     image: redis
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: example
+      POSTGRES_USER: user
+      POSTGRES_DB: messages
